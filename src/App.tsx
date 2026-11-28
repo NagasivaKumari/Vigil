@@ -8,7 +8,8 @@ import { VoiceAlertBanner } from './components/VoiceAlertBanner';
 import { ThreatRadar } from './components/ThreatRadar';
 import { SettingsModal } from './components/SettingsModal';
 import { MwaSigningModal } from './components/MwaSigningModal';
-import { Shield, Activity, Settings, Radio } from 'lucide-react';
+import { ShieldedBrowser } from './components/ShieldedBrowser';
+import { Shield, Compass, Activity, Settings } from 'lucide-react';
 
 const MainView: React.FC = () => {
   const { activeTab, setActiveTab } = useVigil();
@@ -32,6 +33,8 @@ const MainView: React.FC = () => {
             </>
           )}
 
+          {activeTab === 'browser' && <ShieldedBrowser />}
+
           {activeTab === 'threats' && <ThreatRadar />}
 
           {activeTab === 'settings' && <SettingsModal />}
@@ -39,7 +42,7 @@ const MainView: React.FC = () => {
       </div>
 
       {/* Solana Seeker Bottom Navigation Bar */}
-      <nav className="sticky bottom-0 z-30 bg-[#08090C]/95 backdrop-blur-md border-t border-white/5 py-2 px-6 flex items-center justify-around">
+      <nav className="sticky bottom-0 z-30 bg-[#08090C]/95 backdrop-blur-md border-t border-white/5 py-2 px-4 flex items-center justify-around">
         <button
           onClick={() => setActiveTab('scanner')}
           className={`flex flex-col items-center gap-1 transition-all ${
@@ -48,6 +51,16 @@ const MainView: React.FC = () => {
         >
           <Shield className="w-5 h-5" />
           <span className="text-[10px] font-mono">Shield</span>
+        </button>
+
+        <button
+          onClick={() => setActiveTab('browser')}
+          className={`flex flex-col items-center gap-1 transition-all ${
+            activeTab === 'browser' ? 'text-cyan-400 font-bold' : 'text-slate-500 hover:text-slate-300'
+          }`}
+        >
+          <Compass className="w-5 h-5" />
+          <span className="text-[10px] font-mono">Browser</span>
         </button>
 
         <button

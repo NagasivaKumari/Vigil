@@ -11,9 +11,9 @@ interface VigilContextType {
   settings: AppSettings;
   isVoicePlaying: boolean;
   isMwaModalOpen: boolean;
-  activeTab: 'scanner' | 'threats' | 'settings';
+  activeTab: 'scanner' | 'browser' | 'threats' | 'settings';
   scanHistory: ScanResult[];
-  setActiveTab: (tab: 'scanner' | 'threats' | 'settings') => void;
+  setActiveTab: (tab: 'scanner' | 'browser' | 'threats' | 'settings') => void;
   runScan: (targetUrl: string, targetAddress?: string) => Promise<void>;
   connectWallet: () => Promise<void>;
   disconnectWallet: () => void;
@@ -40,7 +40,7 @@ export const VigilProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [scanResult, setScanResult] = useState<ScanResult | null>(null);
   const [isScanning, setIsScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'scanner' | 'threats' | 'settings'>('scanner');
+  const [activeTab, setActiveTab] = useState<'scanner' | 'browser' | 'threats' | 'settings'>('scanner');
   const [isMwaModalOpen, setIsMwaModalOpen] = useState(false);
   const [isVoicePlaying, setIsVoicePlaying] = useState(false);
   const [scanHistory, setScanHistory] = useState<ScanResult[]>([]);

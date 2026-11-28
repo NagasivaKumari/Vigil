@@ -1,5 +1,8 @@
 node_modules/
 dist/
+android/app/build/
+android/build/
+android/.gradle/
 .env
 .env.local
 pnpm-lock.yaml
