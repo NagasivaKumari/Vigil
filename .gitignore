@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+pnpm-lock.yaml
+bun.lock
+*.log
+.DS_Store
